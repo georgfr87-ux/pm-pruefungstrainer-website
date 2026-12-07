@@ -242,7 +242,20 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      openCheckout(priceId);
+      // Forward only the known campaign values, never arbitrary URL data.
+      var campaign = {
+        utm_source: "youtube",
+        utm_medium: "organic_video",
+        utm_campaign: "ipma_level_d_lernzusammenfassung",
+        utm_content: "PP33g101NwM_description"
+      };
+      var params = new URLSearchParams(window.location.search);
+      var fromVideo = productKey === "learning-summary" &&
+        Object.keys(campaign).every(function (key) {
+          return params.get(key) === campaign[key];
+        });
+
+      openCheckout(priceId, fromVideo ? campaign : undefined);
     });
   });
 });
