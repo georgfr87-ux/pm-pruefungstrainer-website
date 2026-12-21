@@ -30,12 +30,8 @@
     if (!el || el.disabled) return;
     if (el.matches('[data-paddle-product="learning-summary"]')) count('buy_summary');
     else if (el.matches('#webapp-buy')) count('buy_web');
-    else if (el.matches('[data-webapp-price][data-bundle="true"]')) count('buy_web_pdf');
-    else if (el.matches('#bundle-start-button')) count('buy_android_pdf');
-    else if (el.matches('#google-order-check-button')) count('android_check');
     else if (el.matches('.ki-video-start')) count('video');
     else if (el.hostname==='play.google.com') count('play');
-    else if (el.hash==='#komplettpaket') count('packages');
     else if (el.pathname?.endsWith('/ipma-level-d-lernzusammenfassung-leseprobe.pdf')) count('sample');
     else if (el.pathname?.endsWith('/ipma-level-d-pruefungsfragen-kostenlos.pdf')) count('free');
   }
@@ -44,9 +40,8 @@
   window.pmCheckoutCount = (name,price) => {
     if (!price || !['checkout.loaded','checkout.completed'].includes(name)) return;
     const ids=window.PRODUCT_PRICE_IDS || {};
-    const product = price===ids['learning-summary'] ? 'summary' : price===ids.bundle ? 'android_pdf' :
-      price===document.querySelector('#webapp-buy')?.dataset.priceId ? 'web' :
-      price===document.querySelector('[data-webapp-price][data-bundle="true"]')?.dataset.priceId ? 'web_pdf' : null;
+    const product = price===ids['learning-summary'] ? 'summary' :
+      price===document.querySelector('#webapp-buy')?.dataset.priceId ? 'web' : null;
     if (product) count(name.split('.')[1]+'_'+product);
   };
 })();

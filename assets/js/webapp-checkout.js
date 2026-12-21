@@ -1,6 +1,6 @@
 // Public price IDs only. Web products never use Android's eligibility-token flow.
 document.addEventListener('DOMContentLoaded',async()=>{
-  const buttons=document.querySelectorAll('#webapp-buy,[data-webapp-price]');
+  const buttons=document.querySelectorAll('#webapp-buy');
   if(!buttons.length)return;
   let available=false;
   try{const r=await fetch('/webapp/api/availability',{cache:'no-store'});available=r.ok&&(await r.json()).salesEnabled===true;}
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   button.disabled=false;button.textContent=button.dataset.buyLabel||'Web-App kaufen';
   button.addEventListener('click',async()=>{
     if(typeof window.requestWebPurchaseConsent!=='function'){message.textContent='Der Kauf konnte nicht vorbereitet werden. Bitte lade die Seite neu.';return;}
-    const consent=await window.requestWebPurchaseConsent(button.dataset.bundle==='true');
+    const consent=await window.requestWebPurchaseConsent();
     if(!consent)return;
     if(!window.Paddle||typeof window.initializePaddle!=='function'||!window.initializePaddle()){message.textContent='Das Zahlungsfenster ist gerade nicht verfügbar. Bitte lade die Seite erneut.';return;}
     try{window.Paddle.Checkout.open({items:[{priceId:price,quantity:1}],customData:consent,settings:{successUrl:new URL('/webapp/login',location.origin).href}});}
