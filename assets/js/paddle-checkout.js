@@ -143,6 +143,11 @@ function initializePaddle() {
     }
 
     Paddle.Initialize({
+      eventCallback: function (event) {
+        try {
+          window.pmCheckoutCount?.(event.name, event.data?.items?.[0]?.price_id);
+        } catch { /* Statistik darf die Zahlung nicht beeinflussen. */ }
+      },
       token: CLIENT_TOKEN
     });
 

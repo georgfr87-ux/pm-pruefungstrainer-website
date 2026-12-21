@@ -1,0 +1,20 @@
+.study,.quiz-start,.study-nav{overflow-wrap:anywhere}
+.study p,.study li,.quiz-start p{max-width:76ch;color:var(--muted)}
+.study a,.quiz-start a,.study-nav a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.study a:hover,.quiz-start a:hover,.study-nav a:hover{color:var(--text)}
+.study strong,.study summary,.quiz-start summary{color:var(--text)}
+.study-nav,.next-study{margin-top:24px}
+.cases,.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cases article,.quiz-start,.plan li{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.study .eyebrow,.quiz-start .eyebrow{color:var(--accent)}
+.study .plan,.chapters ul{list-style:none;padding:0;margin:0}
+.plan strong{display:block;margin-bottom:10px}
+.chapters li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 0}
+.chapters b{color:var(--accent);white-space:nowrap}
+.study summary,.quiz-start summary{cursor:pointer}
+.study summary:focus-visible,.quiz-start summary:focus-visible{outline:2px solid var(--accent)}
+.hero h1{overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
+@media(max-width:760px){.cases,.plan{grid-template-columns:1fr}.study h2,.quiz-start h2{hyphens:auto}.study .steps{grid-template-columns:1fr}}
+.study[id],.study [id],#vorschau,#fragen,#online-fragen,#komplettpaket,#angebote{scroll-margin-top:106px}
+.hero h1.pdf-title{font-size:clamp(25px,8.35vw,50px)}
+@media(min-width:861px){.hero h1.pdf-title{font-size:clamp(32px,4vw,54px)}}
