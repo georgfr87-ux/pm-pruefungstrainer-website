@@ -6,12 +6,21 @@
   try {
     const host = document.referrer && new URL(document.referrer).hostname;
     const params = new URLSearchParams(location.search);
-    const pin = params.get('utm_content');
-    if (page === 'home' && params.get('utm_source') === 'youtube' &&
-        params.get('utm_medium') === 'pinned_comment' && ['free', 'pdf'].includes(pin)) {
-      source = 'youtube_pin_' + pin;
-    } else if (params.get('utm_source') === 'youtube' ||
-        /(^|\.)(youtube\.com|youtu\.be)$/.test(host)) source = 'youtube';
+    const medium = params.get('utm_medium');
+    const video = params.get('utm_content');
+    const youtube = params.get('utm_source') === 'youtube';
+    const known = ['android','web','free','pdf'].includes(video);
+    if (youtube && known && medium === 'pinned_comment') {
+      source = 'youtube_pin_' + video;
+    } else if (youtube && known && medium === 'description') {
+      source = 'youtube_desc_' + video;
+    } else if (youtube && medium === 'video' && params.get('utm_campaign') === 'ipma_pdf' &&
+               (video === 'android' || video === 'web')) {
+      source = 'youtube_desc_' + video;
+    } else if (youtube && medium === 'organic_video' && video === 'PP33g101NwM_description' &&
+               params.get('utm_campaign') === 'ipma_level_d_lernzusammenfassung') {
+      source = 'youtube_desc_pdf';
+    } else if (youtube || /(^|\.)(youtube\.com|youtu\.be)$/.test(host)) source = 'youtube';
     else if (/(^|\.)google\.(com|de|at|ch)$/.test(host)) source = 'google';
     else if (host === location.hostname) source = 'internal';
     else if (host) source = 'other';
@@ -25,7 +34,9 @@
   function visit(){
     if (document.visibilityState !== 'visible') return;
     document.removeEventListener('visibilitychange',visit);
-    count('view');
+    if (document.querySelector('script[data-pm-page]').dataset.pmPdfRedirect !== undefined) {
+      if (source === 'youtube_desc_free') count('pdf_redirect');
+    } else count('view');
   }
   document.addEventListener('visibilitychange',visit);
   visit();
