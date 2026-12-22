@@ -5,7 +5,12 @@
   let source = 'direct';
   try {
     const host = document.referrer && new URL(document.referrer).hostname;
-    if (new URLSearchParams(location.search).get('utm_source') === 'youtube' ||
+    const params = new URLSearchParams(location.search);
+    const pin = params.get('utm_content');
+    if (page === 'home' && params.get('utm_source') === 'youtube' &&
+        params.get('utm_medium') === 'pinned_comment' && ['free', 'pdf'].includes(pin)) {
+      source = 'youtube_pin_' + pin;
+    } else if (params.get('utm_source') === 'youtube' ||
         /(^|\.)(youtube\.com|youtu\.be)$/.test(host)) source = 'youtube';
     else if (/(^|\.)google\.(com|de|at|ch)$/.test(host)) source = 'google';
     else if (host === location.hostname) source = 'internal';
