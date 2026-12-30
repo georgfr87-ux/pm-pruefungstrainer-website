@@ -31,6 +31,9 @@
         {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
     } catch {}
   }
+  if(page==='web') window.pmDialogCount=action=>{
+    if(['dialog_web','cancel_web','continue_web'].includes(action)) count(action);
+  };
   function visit(){
     if (document.visibilityState !== 'visible') return;
     document.removeEventListener('visibilitychange',visit);

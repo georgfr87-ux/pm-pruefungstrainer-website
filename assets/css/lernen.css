@@ -1,0 +1,35 @@
+#mini,.pm-study legend,.pm-study h3,.pm-tip{scroll-margin-top:100px}
+.pm-study [hidden]{display:none!important}
+.pm-study .pm-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.pm-study article,#mini-test,.pm-tip{border:1px solid #49425f;border-radius:20px;background:#1f1e30;color:#f8f6ff;padding:clamp(16px,3vw,30px);min-width:0}
+.pm-study img{width:100%;height:auto;border-radius:10px}
+.pm-study h2{margin:1.3em 0 .6em;font-size:clamp(24px,3vw,36px)}
+.pm-study summary,.pm-study a:not(.button),.pm-tip a{color:#d3bfff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pm-study details{padding:14px 0}
+.pm-study table{width:100%;border-collapse:collapse;text-align:left;line-height:1.45}
+.pm-study th,.pm-study td{padding:12px 6px;border-bottom:1px solid #49425f;overflow-wrap:anywhere;vertical-align:top}
+.pm-study tr>:last-child{white-space:nowrap}
+.pm-study li{padding:.35rem 0}
+#mini-test fieldset{border:none;min-inline-size:0;padding:0;margin:18px 0}
+#mini-test legend{font-weight:700;font-size:1.13rem;padding:0 0 10px}
+#mini-test label{display:flex;gap:12px;align-items:center;padding:11px 14px;min-height:48px;border-radius:12px;border:1px solid #544b74;cursor:pointer;margin:7px 0}
+#mini-test label:has(:checked){background:#423468;border-color:#bc9aff}
+#mini-test input,.purchase-check input{width:19px;height:19px;flex:none;accent-color:#9271ea}
+.pm-meter{display:flex;align-items:center;gap:20px}
+.pm-meter progress{flex:1;min-width:0;accent-color:#b396fc}
+.pm-tip{margin:20px auto;line-height:1.6}
+.purchase-dialog.pm-order{width:min(540px,calc(100% - 24px));padding:clamp(16px,3vw,24px);line-height:1.4;font-size:15px;max-height:92dvh}
+.pm-order h2{font-size:21px;margin:0}
+.pm-order p,.pm-order .purchase-check{margin:12px 0;font-size:15px;line-height:1.42}
+.pm-order .purchase-check{padding:10px;background:#302d40;border-radius:12px;gap:10px}
+.pm-order .fine{font-size:13px}
+.pm-order .actions{display:flex;flex-flow:row nowrap;gap:10px;margin-top:12px}
+.pm-order .button{width:auto;padding:11px 14px;font-size:15px;min-height:44px}
+.pm-order .primary{flex:1}
+@media(max-width:520px){.pm-study table{font-size:14px}.pm-study th,.pm-study td{padding:10px 4px}.pm-order .button{padding:10px 6px}}
+
+.pm-order .actions .button.secondary,#mini-test .actions .button.secondary{flex:0 0 auto;min-width:0;width:auto}
+.pm-order .actions .button.primary,#mini-test .actions .button.primary{flex:1 1 auto;min-width:0;width:auto}
+#mini-test .actions{display:flex;flex-flow:row nowrap;gap:8px;margin:12px 0 0}
+#mini-test .actions .button{padding:10px 12px}
+#rechenweg{scroll-margin-top:100px}
