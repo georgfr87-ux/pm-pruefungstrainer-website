@@ -9,7 +9,7 @@
     const medium = params.get('utm_medium');
     const video = params.get('utm_content');
     const youtube = params.get('utm_source') === 'youtube';
-    const known = ['android','web','free','pdf'].includes(video);
+    const known = ['android','web','free','pdf','e01','e02','s01','s02'].includes(video);
     if (youtube && known && medium === 'pinned_comment') {
       source = 'youtube_pin_' + video;
     } else if (youtube && known && medium === 'description') {
